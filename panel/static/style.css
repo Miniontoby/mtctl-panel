@@ -1,0 +1,40 @@
+.grid-container {
+	display: grid;
+	padding: 10px;
+	grid-template-columns: auto auto auto;
+	justify-content: center;
+	align-items: stretch;
+}
+
+.grid-item {
+	background-color: rgba(255, 255, 255, 0.8);
+	padding: 20px;
+	font-size: 30px;
+	text-align: center;
+	color: black;
+}
+
+.Online {
+	background-color: var(--success);
+	color: white !important;
+}
+
+.Offline {
+	background-color: var(--danger);
+	color: white !important;
+}
+
+select:invalid {
+	color: #c2c2c2;
+}
+
+.servers-grid {
+	display: grid;
+	/* grid-template-columns: repeat(auto-fit, minmax(20rem, 24rem)); */
+	grid-template-columns: auto auto auto;
+}
+
+.card {
+	margin-top: 5px;
+	margin-bottom: 5px;
+}

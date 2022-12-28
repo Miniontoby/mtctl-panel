@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="column">
+	<h3 class="title">{% block title %}{% if not one %} Servers {% elif server %} Server {{ server.name }} {% else %} Server not found! {% endif %}{% endblock %}</h3>
+
+	{% if not one %}
+	<div class="servers py-5">
+		<button type="button" class="btn btn-sm btn-outline-success" onclick="document.location = '{{ url_for('server.create') }}'">Create</button>
+		<div class="row justify-content-center servers-grid">
+			{% for server in servers %}
+			<div class="col col-md">
+				<div class="card {{ server.active }}">
+					<div class="card-body">
+						<p class="card-text">{{ server.name }}</p>
+						<code class="card-description">{{ server.address }}:{{ server.port }}</code>
+						<p class="card-text">Owner: {{ server.owner }}</p>
+						<div class="d-flex justify-content-between align-items-center">
+							<button type="button" class="btn btn-sm btn-outline-light" onclick="document.location = '{{ url_for('server.servers', name = server.name) }}'">View/Edit</button>
+							<div class="btn-group">
+								{% if server.active == 'Online' %}
+								<button type="button" class="btn btn-sm btn-outline-light" onclick="document.location = '{{ url_for('server.restart', name = server.name) }}'">Restart</button>
+								<button type="button" class="btn btn-sm btn-outline-light" onclick="document.location = '{{ url_for('server.stop', name = server.name) }}'">Stop</button>
+								{% else %}
+								<button type="button" class="btn btn-sm btn-outline-light" disabled>Restart</button>
+								<button type="button" class="btn btn-sm btn-outline-light" onclick="document.location = '{{ url_for('server.start', name = server.name) }}'">Start</button>
+								{% endif %}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+	{% elif server %}
+	<form method="POST" action="{{ url_for('server.servers', name=server.name) }}">
+		<div class="field">
+			<div class="control">
+				Server Name: <input class="input is-large" type="text" name="name" placeholder="Server Name *" value="{{ server.name }}" required disabled>
+			</div>
+		</div>
+
+		<div class="field">
+			<div class="control">
+				Server Description: <input class="input is-large" type="text" name="description" placeholder="Server Description *" value="{{ server.description }}"required>
+			</div>
+		</div>
+
+		<div class="field">
+			<div class="control">
+				Port: <input class="input is-large" type="number" name="port" placeholder="Port *" value="{{ server.port }}" required disabled>
+			</div>
+		</div>
+
+		<div class="field">
+			<div class="control">
+				Message Of The Day [MOTD]: <input class="input is-large" type="text" name="motd" placeholder="Message Of The Day [MOTD] *" value="{{ server.motd }}" required>
+			</div>
+		</div>
+
+		<div class="field">
+			<div class="control">
+				Enable Creative: <select class="input is-large" name="creative" required>
+					{% if server.creative == 'true' %}
+						<option value="true" selected>Yes</option>
+						<option value="false">No</option>
+					{% elif server.creative == 'false' %}
+						<option value="true">Yes</option>
+						<option value="false" selected>No</option>
+					{% endif %}
+				</select>
+			</div>
+		</div>
+
+		<div class="field">
+			<div class="control">
+				Enable Damage: <select class="input is-large" name="damage" required>
+					{% if server.damage == 'true' %}
+						<option value="true" selected>Yes</option>
+						<option value="false">No</option>
+					{% elif server.damage == 'false' %}
+						<option value="true">Yes</option>
+						<option value="false" selected>No</option>
+					{% endif %}
+				</select>
+			</div>
+		</div>
+
+		<div class="field">
+			<div class="control">
+				Enable PVP: <select class="input is-large" name="pvp" required>
+					{% if server.pvp == 'true' %}
+						<option value="true" selected>Yes</option>
+						<option value="false">No</option>
+					{% elif server.pvp == 'false' %}
+						<option value="true">Yes</option>
+						<option value="false" selected>No</option>
+					{% endif %}
+				</select>
+			</div>
+		</div>
+
+		<div class="field">
+			<div class="control">
+				Owner/Username: <input class="input is-large" type="text" name="owner" placeholder="Owner/Username *" value="{{ server.owner }}" required>
+			</div>
+		</div>
+
+		<button class="button is-block is-info is-large is-fullwidth">Save</button>
+	</form>
+	<div class="grid-container">
+		<div class="grid-item"></div>
+		<div class="grid-item"><small><b>ADDRESS: </b></small><code>{{ server.address }}:{{ server.port }}</code></div>
+		<div class="grid-item"></div>
+		{% if server.active == "Online" %}
+		<div class="grid-item"></div>
+		<div class="grid-item">
+			<small><b>STATUS: </b></small><span class="badge badge-success">Online</span><br>
+			<small><b>PROCESS: </b></small><span class="badge badge-success">{{ server.process }}</span><br>
+			<small><b>MAIN PID: </b></small><span class="badge badge-success">{{ server.mainpid }}</span>
+		</div>
+		<div class="grid-item"></div>
+		{% else %}
+		<div class="grid-item"></div>
+		<div class="grid-item">
+			<small><b>STATUS: </b></small><span class="badge badge-danger">Offline</span>
+		</div>
+		<div class="grid-item"></div>
+		{% endif %}
+		<div class="grid-item"></div>
+		<div class="grid-item">
+{% if server.active == "Online" %}
+<button type="button" class="btn btn-sm btn-outline-primary" onclick="document.location = '{{ url_for('server.restart', name = server.name) }}'">Restart</button>
+<button type="button" class="btn btn-sm btn-outline-danger" onclick="document.location = '{{ url_for('server.stop', name = server.name) }}'">Stop</button>
+{% else %}
+<button type="button" class="btn btn-sm btn-outline-success" onclick="document.location = '{{ url_for('server.start', name = server.name) }}'">Start</button>
+{% endif %}
+		</div>
+		<div class="grid-item"></div>
+	</div>
+	{% endif %}
+</div>
+{% endblock %}
+
