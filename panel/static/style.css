@@ -38,3 +38,16 @@ select:invalid {
 	margin-top: 5px;
 	margin-bottom: 5px;
 }
+
+nav.navbar {
+	align-items: start;
+}
+
+nav.navbar > .container {
+	justify-content: end;
+	margin-right: 0px;
+}
+
+nav.navbar > .navbar-burger {
+	margin-left: 0px;
+}

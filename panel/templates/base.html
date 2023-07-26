@@ -9,6 +9,7 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.7.2/css/bulma.min.css" />
 	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous" />
 	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+	<script src="{{ url_for('static', filename='main.js') }}"></script>
 </head>
 
 <body>
@@ -17,12 +18,13 @@
 
         <div class="hero-head">
             <nav class="navbar">
-                <div class="container">
-                    <div id="navbarMenuHeroA" class="navbar-menu">
-                        <div class="navbar-end">
-			    <a href="{{ url_for('main.index') }}" class="navbar-item">
-			        Home
-			    </a>
+                <div class="container-fluid container">
+		    <!--<a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarMenuHeroA"  data-bs-toggle="collapse" data-bs-target="#navbarMenuHeroA">-->
+                    <div class="navbar-menu" id="navbarMenuHeroA">
+                        <ul class="navbar-end">
+	 		    <a href="{{ url_for('main.index') }}" class="navbar-item">
+	 		        Home
+	 		    </a>
 			    {% if current_user.is_authenticated %}
 			    <a href="{{ url_for('main.profile') }}" class="navbar-item">
 			        Profile
@@ -46,6 +48,11 @@
 			    {% endif %}
                         </div>
                     </div>
+		    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarMenuHeroA">
+	        	<span aria-hidden="true"></span>
+			<span aria-hidden="true"></span>
+			<span aria-hidden="true"></span>
+		    </a>
                 </div>
             </nav>
         </div>
