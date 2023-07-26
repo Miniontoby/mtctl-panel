@@ -49,8 +49,3 @@ Just open your browser whilst you are running the `start.sh` file and go to your
 
 Uhmm yeah just use the mtctl_panel.wsgi file that I already included for you. 
 
-
-
-
-#NOTES
-On Mobile it doesn't work with navbar!
